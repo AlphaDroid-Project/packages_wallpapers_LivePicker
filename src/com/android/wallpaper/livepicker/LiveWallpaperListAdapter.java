@@ -172,6 +172,13 @@ public class LiveWallpaperListAdapter extends BaseAdapter implements ListAdapter
             });
 
             for (ResolveInfo resolveInfo : list) {
+                String packageName = resolveInfo.serviceInfo.packageName;
+                if ("com.google.android.apps.magicportrait".equals(packageName) ||
+                    "com.google.android.apps.emojiwallpaper".equals(packageName) ||
+                    "com.android.wallpaper.effects".equals(packageName)) {
+                    continue;
+                }
+
                 WallpaperInfo info = null;
                 try {
                     info = new WallpaperInfo(mContext, resolveInfo);
